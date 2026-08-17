@@ -1,0 +1,31 @@
+Il y aura une petite modification à faire 
+1 - À partir de maintenant les bassins (Dobo) auront des tailles limites 
+    ex : bassin 1 -> 15 poissons
+2 - On va sussi mettre un facteur seuil [poids](table seuil)
+    -   Quand on atteint le seuil(en grammes) il faudra déplacer le poisson dans un nouveau bassin 
+
+
+##Pour le deplacement
+    - dans la page dobo où voit tous les poissons il faudra marquer les poissons ayant atteint le seuil max en rouge et mettre un boutton "déplacer les poissons" 
+        - On créera ensuite un bassin de tailleMax 15 pour accueillir ces poissons 
+            - si il y a deja un bassin libre on met les poissons dedans 
+            - sinon on crée  
+Remarques très importantes : Race.poidsMax != seuil
+Le seuil s'applique à tous les poissons 
+
+Dis moi ce que tu as compris 
+
+
+
+
+
+Merci pour les modifications , ça a fonctionné mais un problème 
+- Les poissons déplacés peuvent faire un va et viens si le dobo de deplacement est vide 
+exemple dobo 1 : poissons (atteint leur limites)
+dobo 2 : 0 
+
+je deplace dobo 1 , ils vont dans dobo 2 , mais  leurs limites seront toujours atteint donc je pourrais le redeplacer à nouveau
+solution : Quand ils sont déplacés je les marques avec un statut "deplacé"
+
+Remarques : 
+ - on ne peut les deplacer que dans des dobos ne comportant que des poissons ayant atteint le seuil , sinon je crée un nouveau
